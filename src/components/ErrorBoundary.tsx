@@ -35,9 +35,9 @@ class ErrorBoundary extends Component<IProps, ErrorBoundaryState> {
     return { hasError: true, error };
   }
 
-  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    // Log error details for debugging
-    console.error('DeliveriesList Error Boundary caught an error:', error, errorInfo);
+  componentDidCatch(_error: Error, _errorInfo: ErrorInfo) {
+    // Error logging would typically be sent to an error reporting service
+    // For production, replace with proper error reporting
   }
 
   /* --------------------------------*/

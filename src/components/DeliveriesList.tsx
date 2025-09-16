@@ -6,19 +6,19 @@ import { IDelivery, Progress } from "../data/sampleDeliveries";
 type FilterType = "all" | "pending" | "current" | "done";
 
 /** Configuration constants for the deliveries component */
-const DELIVERIES_CONFIG = {
+const deliveriesConfig = {
   /** Maximum number of delivery steps allowed */
-  MAX_STEPS: 10,
+  maxSteps: 10,
   /** Default progress state for invalid values */
-  DEFAULT_PROGRESS: "pending" as Progress,
+  defaultProgress: "pending" as Progress,
   /** Status indicator colors mapping */
-  STATUS_COLORS: {
+  statusColors: {
     pending: "bg-yellow-300",
     current: "bg-green-500", 
     done: "bg-blue-500"
   },
   /** Filter options for the dropdown */
-  FILTER_OPTIONS: [
+  filterOptions: [
     { value: "all", label: "All" },
     { value: "pending", label: "Pending" },
     { value: "current", label: "Current" },
@@ -52,19 +52,17 @@ function DeliveriesList(props: IProps) {
     if (progress === "pending" || progress === "current" || progress === "done") {
       return progress;
     }
-    return DELIVERIES_CONFIG.DEFAULT_PROGRESS;
+    return deliveriesConfig.defaultProgress;
   }
 
   // Validate initial deliveries
   function validateDeliveries(deliveries: IDelivery[]): IDelivery[] {
     if (!Array.isArray(deliveries)) {
-      console.warn('Invalid deliveries data: expected array');
       return [];
     }
     
-    if (deliveries.length > DELIVERIES_CONFIG.MAX_STEPS) {
-      console.warn(`Too many delivery steps: ${deliveries.length}. Maximum allowed: ${DELIVERIES_CONFIG.MAX_STEPS}`);
-      return deliveries.slice(0, DELIVERIES_CONFIG.MAX_STEPS);
+    if (deliveries.length > deliveriesConfig.maxSteps) {
+      return deliveries.slice(0, deliveriesConfig.maxSteps);
     }
     
     return deliveries;
@@ -198,7 +196,7 @@ function DeliveriesList(props: IProps) {
           onChange={(e) => handleFilterChange(e.target.value as FilterType)}
           aria-label="Filter deliveries"
         >
-          {DELIVERIES_CONFIG.FILTER_OPTIONS.map(option => (
+          {deliveriesConfig.filterOptions.map(option => (
             <option key={option.value} value={option.value}>
               {option.label}
             </option>
@@ -223,8 +221,8 @@ function DeliveriesList(props: IProps) {
           <div className="text-center w-36">
             <span
               className={`inline-block w-4 h-4 rounded-full ${
-                DELIVERIES_CONFIG.STATUS_COLORS[item.progress as keyof typeof DELIVERIES_CONFIG.STATUS_COLORS] || 
-                DELIVERIES_CONFIG.STATUS_COLORS.pending
+                deliveriesConfig.statusColors[item.progress as keyof typeof deliveriesConfig.statusColors] || 
+                deliveriesConfig.statusColors.pending
               }`}
             />
             {item.time && (
