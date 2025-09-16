@@ -12,5 +12,5 @@ export const sampleDeliveries: IDelivery[] = [
   { id: 1, step_number: 1, label: "Order placed", progress: "pending", time: null },
   { id: 2, step_number: 2, label: "Packed", progress: "pending", time: null },
   { id: 3, step_number: 3, label: "Out for delivery", progress: "pending", time: null },
-  { id: 4, step_number: 4, label: "Delivered", progress: "in-progress", time: null } // buggy value
+  { id: 4, step_number: 4, label: "Delivered", progress: "pending", time: null } // Fixed: was "in-progress"
 ];
