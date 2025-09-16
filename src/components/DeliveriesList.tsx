@@ -176,7 +176,7 @@ function DeliveriesList(props: IProps) {
             onClick={handleStartOver}
             className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors"
           >
-            Start Over
+            Start over
           </button>
         </div>
       </div>
@@ -218,7 +218,7 @@ function DeliveriesList(props: IProps) {
         </div>
 
         <div className="flex items-center gap-4 ml-4">
-          <div className="text-center w-36">
+          <div className="text-center w-36 flex flex-col items-center">
             <span
               className={`inline-block w-4 h-4 rounded-full ${
                 deliveriesConfig.statusColors[item.progress as keyof typeof deliveriesConfig.statusColors] || 
@@ -232,43 +232,41 @@ function DeliveriesList(props: IProps) {
             )}
           </div>
 
-          <div className="flex flex-col items-start gap-2 ml-2">
-            <div className="flex items-center gap-4">
-              <label className="text-xs">
-                <input 
-                  type="radio" 
-                  name={`progress-${item.id}`} 
-                  className="mr-1"
-                  checked={item.progress === "pending"}
-                  onChange={() => handleProgressChange(item.id, "pending")}
-                />
-                Pending
-              </label>
-              <label className="text-xs">
-                <input 
-                  type="radio" 
-                  name={`progress-${item.id}`} 
-                  className="mr-1"
-                  checked={item.progress === "current"}
-                  disabled={!isPreviousStepDone}
-                  onChange={() => handleProgressChange(item.id, "current")}
-                  title={!isPreviousStepDone ? "Complete previous step first" : ""}
-                />
-                Current
-              </label>
-              <label className="text-xs">
-                <input 
-                  type="radio" 
-                  name={`progress-${item.id}`} 
-                  className="mr-1"
-                  checked={item.progress === "done"}
-                  disabled={!isPreviousStepDone}
-                  onChange={() => handleProgressChange(item.id, "done")}
-                  title={!isPreviousStepDone ? "Complete previous step first" : ""}
-                />
-                Done
-              </label>
-            </div>
+          <div className="flex items-center gap-4 ml-2">
+            <label className="flex items-center text-xs cursor-pointer">
+              <input 
+                type="radio" 
+                name={`progress-${item.id}`} 
+                className="mr-2"
+                checked={item.progress === "pending"}
+                onChange={() => handleProgressChange(item.id, "pending")}
+              />
+              <span>Pending</span>
+            </label>
+            <label className="flex items-center text-xs cursor-pointer">
+              <input 
+                type="radio" 
+                name={`progress-${item.id}`} 
+                className="mr-2"
+                checked={item.progress === "current"}
+                disabled={!isPreviousStepDone}
+                onChange={() => handleProgressChange(item.id, "current")}
+                title={!isPreviousStepDone ? "Complete previous step first" : ""}
+              />
+              <span className={!isPreviousStepDone ? "text-gray-400" : ""}>Current</span>
+            </label>
+            <label className="flex items-center text-xs cursor-pointer">
+              <input 
+                type="radio" 
+                name={`progress-${item.id}`} 
+                className="mr-2"
+                checked={item.progress === "done"}
+                disabled={!isPreviousStepDone}
+                onChange={() => handleProgressChange(item.id, "done")}
+                title={!isPreviousStepDone ? "Complete previous step first" : ""}
+              />
+              <span className={!isPreviousStepDone ? "text-gray-400" : ""}>Done</span>
+            </label>
           </div>
         </div>
       </li>
