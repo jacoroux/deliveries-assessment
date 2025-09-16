@@ -1,10 +1,17 @@
+/** Valid progress states for delivery steps */
 export type Progress = "pending" | "current" | "done";
 
+/** Interface representing a single delivery step */
 export interface IDelivery {
+  /** Unique identifier for the delivery step */
   id: number;
+  /** Sequential order number (determines progression logic) */
   step_number: number;
+  /** Human-readable description of the delivery step */
   label: string;
+  /** Current progress state of the delivery step */
   progress: Progress | string; // intentionally loose to test robustness
+  /** ISO timestamp when step was marked as done (null if not completed) */
   time?: string | null;
 }
 

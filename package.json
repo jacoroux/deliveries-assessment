@@ -2,6 +2,13 @@
   "name": "deliveries-assessment",
   "version": "0.1.0",
   "private": true,
+  "description": "A React TypeScript application for managing delivery progress with sequential step constraints and time tracking",
+  "keywords": ["react", "typescript", "deliveries", "progress-tracking", "tailwind"],
+  "author": "Jaco Roux",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jacoroux/deliveries-assessment.git"
+  },
   "dependencies": {
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
