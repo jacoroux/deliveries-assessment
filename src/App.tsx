@@ -2,7 +2,7 @@
 import DeliveriesList from "./components/DeliveriesList";
 import { sampleDeliveries } from "./data/sampleDeliveries";
 
-// 4. Component
+// 2. Component
 function App() {
   /* --------------------------------*/
   /* RENDER METHODS */
@@ -23,5 +23,5 @@ function App() {
   return render();
 }
 
-// 5. Exports
+// 3. Exports
 export default App;
