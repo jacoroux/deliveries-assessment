@@ -23,12 +23,14 @@
 **GitHub Copilot** was used throughout development for:
 
 ### Prompts Used:
+
 - "Create React component with TypeScript for delivery tracking"
 - "Implement sequential validation logic for delivery steps"
 - "Add Tailwind CSS classes for delivery status indicators"
 - "Handle form state with radio buttons and filtering"
 
 ### How AI Assisted:
+
 - **Code Completion**: Autocompleted TypeScript interfaces and React hooks
 - **Tailwind Classes**: Suggested appropriate utility classes for styling
 - **Error Handling**: Helped with TypeScript type checking and null safety

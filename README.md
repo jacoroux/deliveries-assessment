@@ -21,6 +21,7 @@ A React TypeScript application for managing delivery progress with sequential st
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js (v16 or higher)
 - Yarn package manager
 
@@ -47,16 +48,19 @@ yarn test     # Run tests
 ## Design Decisions
 
 ### State Management
+
 - Used React's built-in `useState` for component state
 - Maintained original data structure while adding business logic
 - Handled invalid progress values through normalization
 
 ### Sequential Logic
+
 - Steps can only progress when previous step is "done"
 - Disabled radio buttons with tooltips for better UX
 - Automatic cascade reset when earlier steps are modified
 
 ### Performance Considerations
+
 - Used `useCallback` for handlers to prevent unnecessary re-renders
 - Efficient filtering with array methods
 - Sorted deliveries only when needed for validation
@@ -64,10 +68,10 @@ yarn test     # Run tests
 ## AI Usage
 
 This implementation was developed with assistance from GitHub Copilot for:
+
 - Code completion and TypeScript type suggestions
 - Tailwind CSS class recommendations
 - Component structure organization
 - Code formatting and best practices
 
 All core logic, business rules, and architecture decisions were human-designed.
-
