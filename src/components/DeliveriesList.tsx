@@ -178,6 +178,7 @@ export default function DeliveriesList(props: IProps) {
                         checked={item.progress === "current"}
                         disabled={!isPreviousStepDone}
                         onChange={() => handleProgressChange(item.id, "current")}
+                        title={!isPreviousStepDone ? "Complete previous step first" : ""}
                       />
                       Current
                     </label>
@@ -189,6 +190,7 @@ export default function DeliveriesList(props: IProps) {
                         checked={item.progress === "done"}
                         disabled={!isPreviousStepDone}
                         onChange={() => handleProgressChange(item.id, "done")}
+                        title={!isPreviousStepDone ? "Complete previous step first" : ""}
                       />
                       Done
                     </label>
