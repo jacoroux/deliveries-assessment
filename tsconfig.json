@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    "types": ["google.maps"],
     "baseUrl": "src/",
     "target": "es5",
     "module": "esnext",
